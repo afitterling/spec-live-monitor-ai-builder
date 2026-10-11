@@ -679,7 +679,8 @@ function collectBugs(known) {
     createdAt: i.createdAt,
     updatedAt: i.updatedAt,
     closedAt: i.closedAt ?? null,
-    url: i.url,
+    // Built from the repository, not taken from the API response, so the page only ever links to this repository's issues.
+    url: `https://github.com/${repo}/issues/${i.number}`,
     assignees: i.assignees.map((a) => a.login),
     specs: [...new Set(`${i.title}\n${i.body ?? ""}`.match(/\bN?FR-\d{3}\b/g) ?? [])].filter((id) => known.has(id)),
   }));

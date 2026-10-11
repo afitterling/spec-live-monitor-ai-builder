@@ -89,6 +89,26 @@ npm run collect     # collect the status locally
 npm run push        # collect and upload data.json to the deployed bucket
 ```
 
+## Security scan
+
+```sh
+npm run audit        # npm audit, one line per advisory; exit 1 when anything is left
+                     # that scripts/security-accepted.json does not accept
+npm run audit:fix    # also fix: `npm audit fix`, then an `overrides` entry for every
+                     # transitive package with a patched release, reinstall, and verify
+                     # with typecheck, build and scripts/render-check.mjs
+```
+
+Major upgrades of direct dependencies (sst 4, React Router 7) are reported, never
+applied. Advisories that only such a migration would fix are listed with a reason in
+`scripts/security-accepted.json`; remove the entry once the migration is done. The
+`overrides` in `package.json` are these fixes; `npm run audit` shows what each one
+covers when it is removed.
+
+The page sends a Content-Security-Policy with a per-request nonce
+(`app/entry.server.tsx`), HSTS, and denies framing, referrers and indexing
+(`app/root.tsx`).
+
 ## Deploy
 
 With AWS credentials for the target account in the environment (for example

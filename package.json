@@ -10,7 +10,9 @@
     "typecheck": "tsc --noEmit",
     "collect": "node scripts/collect.mjs",
     "push": "node scripts/push.mjs",
-    "deploy": "sst deploy --stage dev"
+    "deploy": "sst deploy --stage dev",
+    "audit": "node scripts/security-scan.mjs",
+    "audit:fix": "node scripts/security-scan.mjs --fix"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "3.1146.0",
@@ -27,9 +29,24 @@
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",
     "typescript": "5.9.3",
-    "vite": "5.4.21"
+    "vite": "6.4.4"
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "overrides": {
+    "tar": "^7.5.22",
+    "toml": "^4.2.0",
+    "estree-util-value-to-estree": "^3.3.3",
+    "hono": "^4.13.13",
+    "vite-node": "^3.2.4",
+    "esbuild": "^0.25.12",
+    "turbo-stream": "^3.2.1",
+    "react-router": "6.30.6",
+    "react-router-dom": "6.30.6",
+    "uuid": "^11.1.1",
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "vite": "$vite",
+    "chokidar": "^4.0.3"
   }
 }

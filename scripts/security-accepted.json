@@ -1,0 +1,13 @@
+{
+  "_comment": "Advisories npm audit still reports that cannot be fixed without a major migration. scripts/security-scan.mjs exits 0 when only these remain (and packages vulnerable only through them). Remove an entry when the fix lands.",
+  "accepted": [
+    {
+      "package": "react-router",
+      "reason": "Remix 2 pins React Router 6; the open-redirect and deserializeErrors advisories are fixed only in 7.18. The page has no user-controlled navigation and never hydrates loader errors. Fix: migrate to React Router 7."
+    },
+    {
+      "package": "aws-sdk",
+      "reason": "AWS SDK v2 inside the sst 3 CLI (low: region parameter validation). Only runs on the developer's machine. Fix: sst 4, a breaking upgrade of the deploy tooling."
+    }
+  ]
+}
